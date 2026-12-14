@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json.schemastore.org/package",
+  "name": "@fundamentry/idna",
+  "version": "0.0.0",
+  "type": "module",
+  "description": "A toolkit for working with internationalised domain names.",
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:fundamentry/idna.git"
+  },
+  "author": {
+    "name": "Alexander Zakharov (azaxarov)",
+    "email": "alexander.zakharov@fundamentry.org"
+  },
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=26"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "26.15.1",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.30.1+sha512.d097715d3b7b03933428fe0674dbcebd8feba73d08a05d9e0280138846b4aefecf56d8bf809fca0cd7e7362f28e16cb5fdd5fcd9effd5b44269da9895d4ac7a9",
+  "files": [
+    "lib",
+    "src",
+    "!src/**/*.test.*"
+  ],
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "imports": {
+    "#project/*": {
+      "@fundamentry/source": "./src/*/index.ts",
+      "types": "./lib/*/index.d.ts",
+      "default": "./lib/*/index.js"
+    }
+  },
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    }
+  },
+  "scripts": {
+    "build": "run-s clean compile",
+    "clean": "run-p clean:lib clean:coverage",
+    "clean:coverage": "rimraf coverage",
+    "clean:lib": "rimraf lib",
+    "commit": "cz",
+    "compile": "tsc --project tsconfig.lib.json",
+    "generate:unicode": "node scripts/generate.ts",
+    "lint": "run-p lint:eslint",
+    "lint:eslint": "eslint --ext ts,tsx,mts,cts,js,jsx,mjs,cjs,json .",
+    "lint:eslint:fix": "eslint --ext ts,tsx,mts,cts,js,jsx,mjs,cjs,json . --fix",
+    "lint:eslint:staged:fix": "eslint --ext ts,tsx,mts,cts,js,jsx,mjs,cjs,json --fix",
+    "lint:fix": "run-p lint:eslint:fix",
+    "prepare": "husky",
+    "qualify": "fallow audit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@fundamentry/bootstring": "catalog:"
+  },
+  "peerDependencies": {
+    "@fundamentry/brand": "^2.0.1",
+    "@fundamentry/coproduct": "^1.4.0",
+    "@fundamentry/pipeline": "^2.0.0",
+    "@fundamentry/range": "^3.5.1",
+    "@fundamentry/scalar": "^5.0.1",
+    "@fundamentry/trait": "^3.1.0"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "catalog:",
+    "@commitlint/config-conventional": "catalog:",
+    "@fundamentry/brand": "catalog:",
+    "@fundamentry/coproduct": "catalog:",
+    "@fundamentry/eslint-config-json": "catalog:",
+    "@fundamentry/eslint-config-prettier": "catalog:",
+    "@fundamentry/eslint-config-typescript": "catalog:",
+    "@fundamentry/pipeline": "catalog:",
+    "@fundamentry/range": "catalog:",
+    "@fundamentry/scalar": "catalog:",
+    "@fundamentry/trait": "catalog:",
+    "@fundamentry/typescript-config": "catalog:",
+    "@nx/js": "catalog:",
+    "@typescript-eslint/eslint-plugin": "catalog:",
+    "@typescript-eslint/parser": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "commitizen": "catalog:",
+    "cz-conventional-changelog": "catalog:",
+    "eslint": "catalog:",
+    "eslint-config-airbnb-base": "catalog:",
+    "eslint-config-prettier": "catalog:",
+    "eslint-import-resolver-typescript": "catalog:",
+    "eslint-plugin-deprecation": "catalog:",
+    "eslint-plugin-import": "catalog:",
+    "eslint-plugin-json-format": "catalog:",
+    "eslint-plugin-prettier": "catalog:",
+    "fallow": "catalog:",
+    "fallow-type-aware": "catalog:",
+    "husky": "catalog:",
+    "lint-staged": "catalog:",
+    "npm-run-all": "catalog:",
+    "nx": "catalog:",
+    "prettier": "catalog:",
+    "rimraf": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}

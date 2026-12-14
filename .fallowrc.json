@@ -1,0 +1,191 @@
+{
+  "$schema": "./node_modules/fallow/schema.json",
+  "resolve": {
+    "conditions": [
+      "@fundamentry/source"
+    ]
+  },
+  "typeAware": {
+    "enabled": true
+  },
+  "rules": {
+    "unused-dependencies": "warn",
+    "private-type-leaks": "off",
+    "require-suppression-reason": "error"
+  },
+  "health": {
+    "coverage": "coverage/coverage-final.json",
+    "maxCrap": 5,
+    "maxCyclomatic": 5,
+    "maxCognitive": 5,
+    "maxUnitSize": 20,
+    "crapRefactorBand": 2,
+    "ignore": [
+      "vitest.setup.ts"
+    ]
+  },
+  "production": {
+    "health": true
+  },
+  "boundaries": {
+    "zones": [
+      {
+        "name": "decoding",
+        "patterns": [
+          "src/decoding/**"
+        ],
+        "publicFiles": [
+          "src/decoding/index.ts"
+        ]
+      },
+      {
+        "name": "idna",
+        "patterns": [
+          "src/idna/**"
+        ],
+        "publicFiles": [
+          "src/idna/index.ts"
+        ]
+      },
+      {
+        "name": "mapping",
+        "patterns": [
+          "src/mapping/**"
+        ],
+        "publicFiles": [
+          "src/mapping/index.ts"
+        ]
+      },
+      {
+        "name": "processing",
+        "patterns": [
+          "src/processing/**"
+        ],
+        "publicFiles": [
+          "src/processing/index.ts"
+        ]
+      },
+      {
+        "name": "punycode",
+        "patterns": [
+          "src/punycode/**"
+        ],
+        "publicFiles": [
+          "src/punycode/index.ts"
+        ]
+      },
+      {
+        "name": "unicode",
+        "patterns": [
+          "src/unicode/**"
+        ],
+        "publicFiles": [
+          "src/unicode/index.ts"
+        ]
+      },
+      {
+        "name": "validity",
+        "patterns": [
+          "src/validity/**"
+        ],
+        "publicFiles": [
+          "src/validity/index.ts"
+        ]
+      },
+      {
+        "name": "value",
+        "patterns": [
+          "src/value/**"
+        ],
+        "publicFiles": [
+          "src/value/index.ts"
+        ]
+      },
+      {
+        "name": "violation",
+        "patterns": [
+          "src/violation/**"
+        ],
+        "publicFiles": [
+          "src/violation/index.ts"
+        ]
+      },
+      {
+        "name": "scripts",
+        "patterns": [
+          "scripts/**"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "from": "decoding",
+        "allow": [
+          "violation"
+        ]
+      },
+      {
+        "from": "idna",
+        "allow": [
+          "processing",
+          "violation"
+        ]
+      },
+      {
+        "from": "mapping",
+        "allow": [
+          "unicode"
+        ]
+      },
+      {
+        "from": "processing",
+        "allow": [
+          "decoding",
+          "mapping",
+          "punycode",
+          "unicode",
+          "validity",
+          "value",
+          "violation"
+        ]
+      },
+      {
+        "from": "punycode",
+        "allow": []
+      },
+      {
+        "from": "unicode",
+        "allow": []
+      },
+      {
+        "from": "validity",
+        "allow": [
+          "unicode",
+          "violation"
+        ]
+      },
+      {
+        "from": "value",
+        "allow": []
+      },
+      {
+        "from": "violation",
+        "allow": [
+          "value"
+        ]
+      },
+      {
+        "from": "scripts",
+        "allow": []
+      }
+    ]
+  },
+  "ignoreExports": [
+    {
+      "file": "src/**/*.ts",
+      "exports": [
+        "*"
+      ]
+    }
+  ]
+}
